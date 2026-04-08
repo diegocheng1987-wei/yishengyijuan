@@ -10,12 +10,12 @@ template_dir = r'c:\Users\41065\Desktop\智慧教育\一生一卷系统\app\temp
 
 # 路由映射
 route_mapping = {
-    '/question-bank': 'question_bank.html',
-    '/student-profile': 'student_profile.html',
-    '/paper-generate': 'paper_generate.html',
-    '/paper-analysis': 'paper_analysis.html',
-    'href="/"': 'href="index.html"',
-    'href=\'/\'': 'href=\'index.html\'',
+    'question_bank.html': '/question-bank',
+    'student_profile.html': '/student-profile',
+    'paper_generate.html': '/paper-generate',
+    'paper_analysis.html': '/paper-analysis',
+    'href="index.html"': 'href="/"',
+    "href='index.html'": "href='/'",
 }
 
 # 遍历所有HTML文件

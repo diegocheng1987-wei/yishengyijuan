@@ -276,11 +276,11 @@
     <nav class="navbar">
         <div class="logo">一生一卷系统</div>
         <div class="nav-links">
-            <a href="index.html">首页</a>
-            <a href="question_bank.html">题库管理</a>
-            <a href="student_profile.html" class="active">学生画像</a>
-            <a href="paper_generate.html">试卷生成</a>
-            <a href="paper_analysis.html">分析评估</a>
+            <a href="/">首页</a>
+            <a href="/question-bank">题库管理</a>
+            <a href="/student-profile" class="active">学生画像</a>
+            <a href="/paper-generate">试卷生成</a>
+            <a href="/paper-analysis">分析评估</a>
         </div>
     </nav>
     
@@ -539,7 +539,7 @@
                 </div>
                 
                 <div style="margin-top:30px;">
-                    <a href="paper_generate.html?student_id=${student.id}" class="btn btn-primary">📝 生成个性化试卷</a>
+                    <a href="/paper-generate?student_id=${student.id}" class="btn btn-primary">📝 生成个性化试卷</a>
                     <button class="btn btn-outline" onclick="viewAnalysis(${student.id})" style="margin-left:10px;">📊 查看详细分析</button>
                 </div>
             `;
@@ -736,7 +736,7 @@
         }
         
         function viewAnalysis(id) {
-            window.location.href = `paper_analysis.html?student_id=${id}`;
+            window.location.href = `/paper-analysis?student_id=${id}`;
         }
     </script>
 </body>
