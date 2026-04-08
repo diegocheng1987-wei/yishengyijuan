@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>试卷生成 - 一生一卷系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #7C3AED 0%, #6366F1 50%, #8B5CF6 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: linear-gradient(90deg, #4C1D95 0%, #5B21B6 100%);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(124, 58, 237, 0.3);
+        }
+        .logo { font-size: 20px; font-weight: bold; color: #F5F3FF; }
+        .logo::before { content: '🏰 '; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #E9D5FF; }
+        .nav-links a:hover { color: #FBBF24; }
+        .nav-links a.active { color: #FBBF24; font-weight: bold; }
+        
+        .container { max-width: 1400px; margin: 30px auto; padding: 0 20px; }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .page-title { font-size: 28px; color: #333; }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #7C3AED;
+            color: #4C1D95;
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #333; }
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .config-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .config-label { color: #666; }
+        .config-value { font-weight: bold; color: #333; }
+        
+        .difficulty-selector {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .difficulty-option {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .difficulty-option:hover { border-color: #7C3AED; }
+        .difficulty-option.active { border-color: #7C3AED; background: #F5F3FF; }
+        .difficulty-option h4 { font-size: 14px; margin-bottom: 5px; }
+        .difficulty-option p { font-size: 12px; color: #999; }
+        
+        .student-select {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e8e8e8;
+            border-radius: 5px;
+        }
+        .student-option {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .student-option:hover { background: #F5F3FF; }
+        .student-option.selected { background: #EDE9FE; }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .btn-primary { background: linear-gradient(90deg, #7C3AED, #6366F1); color: white; }
+        .btn-primary:hover { background: linear-gradient(90deg, #6D28D9, #4F46E5); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4); }
+        .btn-success { background: linear-gradient(90deg, #10B981, #059669); color: white; }
+        .btn-outline { background: white; border: 1px solid #7C3AED; color: #7C3AED; }
+        .btn-lg { padding: 15px 40px; font-size: 16px; }
+        
+        .paper-preview {
+            border: 1px solid #e8e8e8;
+            border-radius: 5px;
+            padding: 20px;
+            min-height: 400px;
+            background: #fafafa;
+        }
+        
+        .paper-item {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .paper-info h4 { margin-bottom: 5px; }
+        .paper-info p { font-size: 12px; color: #666; }
+        
+        .progress-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .progress-overlay.active { display: flex; }
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #f0f0f0;
+            border-top-color: #7C3AED;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .progress-text { margin-top: 20px; font-size: 18px; color: #333; }
+        
+        .batch-select {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .batch-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .batch-btn:hover { border-color: #7C3AED; background: #F5F3FF; }
+        
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">一生一卷系统</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="question_bank.html">题库管理</a>
+            <a href="student_profile.html">学生画像</a>
+            <a href="paper_generate.html" class="active">试卷生成</a>
+            <a href="paper_analysis.html">分析评估</a>
+        </div>
+    </nav>
+    
+    <div class="progress-overlay" id="progressOverlay">
+        <div class="spinner"></div>
+        <div class="progress-text">正在生成试卷，请稍候...</div>
+    </div>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">📝 试卷生成</h1>
+            <div>
+                <a href="paper_analysis.html" class="btn btn-outline">📊 查看已生成试卷</a>
+            </div>
+        </div>
+        
+        <div class="content-grid">
+            <div>
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="card-title">👤 选择学生</div>
+                    <div class="batch-select">
+                        <button class="batch-btn" onclick="selectAll()">全选</button>
+                        <button class="batch-btn" onclick="selectNone()">取消全选</button>
+                        <button class="batch-btn" onclick="selectByLevel('待提高')">选择待提高</button>
+                    </div>
+                    <div class="student-select" id="studentSelect">
+                        <p style="padding:20px;text-align:center;color:#999;">加载中...</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">⚙️ 试卷配置</div>
+                    
+                    <div class="form-group">
+                        <label>目标难度</label>
+                        <div class="difficulty-selector">
+                            <div class="difficulty-option" data-value="0.35" onclick="selectDifficulty(this)">
+                                <h4>基础</h4>
+                                <p>适合待提高学生</p>
+                            </div>
+                            <div class="difficulty-option active" data-value="0.5" onclick="selectDifficulty(this)">
+                                <h4>中等</h4>
+                                <p>适合中等水平学生</p>
+                            </div>
+                            <div class="difficulty-option" data-value="0.65" onclick="selectDifficulty(this)">
+                                <h4>较难</h4>
+                                <p>适合良好学生</p>
+                            </div>
+                            <div class="difficulty-option" data-value="0.75" onclick="selectDifficulty(this)">
+                                <h4>困难</h4>
+                                <p>适合优秀学生</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>试卷名称（可选）</label>
+                        <input type="text" id="paperName" placeholder="系统自动生成">
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4 style="margin-bottom: 15px;">试卷结构预览</h4>
+                        <div class="config-item">
+                            <span class="config-label">听力理解</span>
+                            <span class="config-value">20题 × 1.5分 = 30分</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-label">阅读理解</span>
+                            <span class="config-value">20题 × 2.5分 = 50分</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-label">完形填空</span>
+                            <span class="config-value">15题 × 1分 = 15分</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-label">语法填空</span>
+                            <span class="config-value">10题 × 1.5分 = 15分</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-label">书面表达</span>
+                            <span class="config-value">2题 = 40分</span>
+                        </div>
+                        <div class="config-item" style="border-bottom:none;font-weight:bold;">
+                            <span class="config-label">总分</span>
+                            <span class="config-value">150分</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-lg" style="width:100%;margin-top:25px;" onclick="generatePapers()">
+                        🚀 生成个性化试卷
+                    </button>
+                </div>
+            </div>
+            
+            <div>
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="card-title">📄 已选学生 (<span id="selectedCount">0</span>人)</div>
+                    <div id="selectedStudents" style="max-height:200px;overflow-y:auto;">
+                        <p style="color:#999;text-align:center;">请从左侧选择学生</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">📋 最近生成的试卷</div>
+                    <div id="recentPapers">
+                        <p style="color:#999;text-align:center;">暂无试卷</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let allStudents = [];
+        let selectedStudentIds = new Set();
+        let targetDifficulty = 0.5;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStudents();
+            loadRecentPapers();
+            
+            // 检查URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            const studentId = urlParams.get('student_id');
+            if (studentId) {
+                selectedStudentIds.add(parseInt(studentId));
+            }
+        });
+        
+        function loadStudents() {
+            fetch('/api/students/?per_page=200')
+                .then(res => res.json())
+                .then(data => {
+                    allStudents = data.data?.students || [];
+                    renderStudentSelect();
+                    updateSelectedDisplay();
+                });
+        }
+        
+        function renderStudentSelect() {
+            const container = document.getElementById('studentSelect');
+            
+            const levelClass = {
+                '优秀': 'level-excellent',
+                '良好': 'level-good',
+                '中等': 'level-medium',
+                '待提高': 'level-poor'
+            };
+            
+            container.innerHTML = allStudents.map(s => `
+                <div class="student-option ${selectedStudentIds.has(s.id) ? 'selected' : ''}" onclick="toggleStudent(${s.id})">
+                    <div>
+                        <strong>${s.name}</strong>
+                        <span style="font-size:12px;color:#666;margin-left:10px;">${s.student_no}</span>
+                        <span style="font-size:11px;color:#999;margin-left:10px;">${s.profile?.level || '未评估'}</span>
+                    </div>
+                    <input type="checkbox" class="checkbox" ${selectedStudentIds.has(s.id) ? 'checked' : ''} onclick="event.stopPropagation();toggleStudent(${s.id})">
+                </div>
+            `).join('');
+        }
+        
+        function toggleStudent(id) {
+            if (selectedStudentIds.has(id)) {
+                selectedStudentIds.delete(id);
+            } else {
+                selectedStudentIds.add(id);
+            }
+            renderStudentSelect();
+            updateSelectedDisplay();
+        }
+        
+        function updateSelectedDisplay() {
+            document.getElementById('selectedCount').textContent = selectedStudentIds.size;
+            
+            const container = document.getElementById('selectedStudents');
+            const selected = allStudents.filter(s => selectedStudentIds.has(s.id));
+            
+            if (selected.length === 0) {
+                container.innerHTML = '<p style="color:#999;text-align:center;">请从左侧选择学生</p>';
+            } else {
+                container.innerHTML = selected.map(s => `
+                    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;">
+                        <span>${s.name}</span>
+                        <span style="font-size:12px;color:#999;">${s.profile?.level || '未评估'}</span>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        function selectAll() {
+            allStudents.forEach(s => selectedStudentIds.add(s.id));
+            renderStudentSelect();
+            updateSelectedDisplay();
+        }
+        
+        function selectNone() {
+            selectedStudentIds.clear();
+            renderStudentSelect();
+            updateSelectedDisplay();
+        }
+        
+        function selectByLevel(level) {
+            selectedStudentIds.clear();
+            allStudents.forEach(s => {
+                if (s.profile?.level === level) {
+                    selectedStudentIds.add(s.id);
+                }
+            });
+            renderStudentSelect();
+            updateSelectedDisplay();
+        }
+        
+        function selectDifficulty(el) {
+            document.querySelectorAll('.difficulty-option').forEach(opt => opt.classList.remove('active'));
+            el.classList.add('active');
+            targetDifficulty = parseFloat(el.dataset.value);
+        }
+        
+        function generatePapers() {
+            if (selectedStudentIds.size === 0) {
+                alert('请至少选择一个学生');
+                return;
+            }
+            
+            document.getElementById('progressOverlay').classList.add('active');
+            
+            const config = {
+                difficulty: targetDifficulty,
+                paperName: document.getElementById('paperName').value
+            };
+            
+            if (selectedStudentIds.size === 1) {
+                // 单个学生
+                const studentId = Array.from(selectedStudentIds)[0];
+                fetch('/api/papers/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        student_id: studentId,
+                        config: config
+                    })
+                })
+                .then(res => res.json())
+                .then(result => {
+                    document.getElementById('progressOverlay').classList.remove('active');
+                    if (result.code === 201) {
+                        const data = result.data;
+                        let msg = '试卷生成成功！\n';
+                        if (data.paper_file) {
+                            msg += '\n试卷HTML文件: ' + data.paper_file;
+                        }
+                        if (data.answer_file) {
+                            msg += '\n答案HTML文件: ' + data.answer_file;
+                        }
+                        alert(msg);
+                        previewPaper(data.paper.id);
+                        loadRecentPapers();
+                    } else {
+                        alert('生成失败：' + result.message);
+                    }
+                });
+            } else {
+                // 批量生成
+                fetch('/api/papers/batch-generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        student_ids: Array.from(selectedStudentIds),
+                        config: config
+                    })
+                })
+                .then(res => res.json())
+                .then(result => {
+                    document.getElementById('progressOverlay').classList.remove('active');
+                    if (result.code === 200) {
+                        const data = result.data;
+                        let msg = `成功生成 ${data.count} 份试卷！\n\n`;
+                        if (data.paper_files && data.paper_files.length > 0) {
+                            msg += 'HTML文件已保存到:\n';
+                            data.paper_files.forEach(f => {
+                                msg += `${f.student_name}: ${f.paper_file}\n`;
+                            });
+                        }
+                        alert(msg);
+                        loadRecentPapers();
+                    } else {
+                        alert('生成失败：' + result.message);
+                    }
+                });
+            }
+        }
+        
+        function loadRecentPapers() {
+            fetch('/api/papers/?per_page=5')
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById('recentPapers');
+                    const papers = data.data?.papers || [];
+                    
+                    if (papers.length === 0) {
+                        container.innerHTML = '<p style="color:#999;text-align:center;">暂无试卷</p>';
+                        return;
+                    }
+                    
+                    container.innerHTML = papers.map(p => `
+                        <div class="paper-item">
+                            <div class="paper-info">
+                                <h4>${p.paper_name}</h4>
+                                <p>难度: ${p.target_difficulty?.toFixed(2)} | 题目: ${p.question_count}题</p>
+                                <p>创建时间: ${new Date(p.created_at).toLocaleString()}</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-outline" onclick="previewPaper(${p.id})" style="padding:8px 15px;font-size:12px;">预览</button>
+                                <button class="btn btn-primary" onclick="downloadPaper(${p.id})" style="padding:8px 15px;font-size:12px;">下载</button>
+                            </div>
+                        </div>
+                    `).join('');
+                });
+        }
+        
+        function previewPaper(id) {
+            window.open(`/api/papers/preview/${id}`, '_blank');
+        }
+        
+        function downloadPaper(id) {
+            window.location.href = `/api/papers/${id}/download`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一生一卷系统 - 本地入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #4C1D95 0%, #5B21B6 30%, #7C3AED 60%, #8B5CF6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            color: #4C1D95;
+            margin-bottom: 10px;
+        }
+        
+        .header h1::before {
+            content: '🏰 ';
+        }
+        
+        .header p {
+            font-size: 18px;
+            color: #6B7280;
+            margin-top: 10px;
+        }
+        
+        .status-box {
+            background: linear-gradient(135deg, #F5F3FF 0%, #E9D5FF 100%);
+            border-left: 4px solid #7C3AED;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        
+        .status-box h3 {
+            color: #4C1D95;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .status-box p {
+            color: #6B7280;
+            line-height: 1.8;
+        }
+        
+        .status-box code {
+            background: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #7C3AED;
+            font-weight: bold;
+        }
+        
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+        }
+        
+        .action-btn.primary {
+            background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+            color: #4C1D95;
+            font-size: 18px;
+            grid-column: span 2;
+        }
+        
+        .action-btn.primary:hover {
+            background: linear-gradient(135deg, #FCD34D 0%, #FBBF24 100%);
+        }
+        
+        .action-btn .icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .links-section {
+            margin-top: 30px;
+        }
+        
+        .links-section h3 {
+            color: #4C1D95;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .link-item {
+            background: #F9FAFB;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #4C1D95;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .link-item:hover {
+            background: #F5F3FF;
+            border-color: #7C3AED;
+            transform: translateX(5px);
+        }
+        
+        .link-item .icon {
+            font-size: 24px;
+        }
+        
+        .link-item .text {
+            flex: 1;
+        }
+        
+        .link-item .title {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .link-item .desc {
+            font-size: 12px;
+            color: #9CA3AF;
+        }
+        
+        .info-box {
+            background: #FEF3C7;
+            border-left: 4px solid #FBBF24;
+            padding: 15px 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+        
+        .info-box h4 {
+            color: #92400E;
+            margin-bottom: 8px;
+        }
+        
+        .info-box p {
+            color: #78350F;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #F5F3FF;
+            color: #9CA3AF;
+        }
+        
+        .footer p {
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-btn.primary {
+                grid-column: span 1;
+            }
+            
+            .link-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>一生一卷系统</h1>
+            <p>高中英语AI个性化测评平台</p>
+        </div>
+        
+        <div class="status-box">
+            <h3>📋 系统状态</h3>
+            <p id="serverStatus">
+                ⚠️ Flask服务未启动<br>
+                📝 请按照下方步骤启动服务后访问系统
+            </p>
+            <p id="serverInfo" style="display: none;">
+                ✅ Flask服务已启动<br>
+                🌐 服务地址: <code>http://localhost:5000</code><br>
+                📁 项目路径: <code>c:/Users/41065/Desktop/智慧教育/一生一卷系统</code>
+            </p>
+        </div>
+        
+        <div class="actions">
+            <a href="http://localhost:5000" class="action-btn primary" target="_blank">
+                <span class="icon">🚀</span>
+                访问系统 (需要先启动Flask服务)
+            </a>
+            
+            <button class="action-btn" onclick="checkServer()">
+                <span class="icon">🔍</span>
+                检测服务状态
+            </button>
+            
+            <button class="action-btn" onclick="startServer()">
+                <span class="icon">▶️</span>
+                查看启动步骤
+            </button>
+            
+            <button class="action-btn" onclick="showHelp()">
+                <span class="icon">❓</span>
+                使用帮助
+            </button>
+            
+            <button class="action-btn" onclick="showDeployment()">
+                <span class="icon">☁️</span>
+                部署指南
+            </button>
+        </div>
+        
+        <div class="links-section">
+            <h3>🎯 快速访问 (启动服务后)</h3>
+            <div class="link-grid">
+                <a href="http://localhost:5000/" class="link-item" target="_blank">
+                    <span class="icon">🏠</span>
+                    <div class="text">
+                        <div class="title">系统首页</div>
+                        <div class="desc">查看系统概览和统计数据</div>
+                    </div>
+                </a>
+                
+                <a href="http://localhost:5000/question-bank" class="link-item" target="_blank">
+                    <span class="icon">📚</span>
+                    <div class="text">
+                        <div class="title">题库管理</div>
+                        <div class="desc">导入和管理试题库</div>
+                    </div>
+                </a>
+                
+                <a href="http://localhost:5000/student-profile" class="link-item" target="_blank">
+                    <span class="icon">👤</span>
+                    <div class="text">
+                        <div class="title">学生画像</div>
+                        <div class="desc">查看学生知识掌握情况</div>
+                    </div>
+                </a>
+                
+                <a href="http://localhost:5000/paper-generate" class="link-item" target="_blank">
+                    <span class="icon">📝</span>
+                    <div class="text">
+                        <div class="title">试卷生成</div>
+                        <div class="desc">生成个性化试卷</div>
+                    </div>
+                </a>
+                
+                <a href="http://localhost:5000/paper-analysis" class="link-item" target="_blank">
+                    <span class="icon">📊</span>
+                    <div class="text">
+                        <div class="title">分析评估</div>
+                        <div class="desc">查看学情分析报告</div>
+                    </div>
+                </a>
+                
+                <a href="http://localhost:5000/api/" class="link-item" target="_blank">
+                    <span class="icon">🔌</span>
+                    <div class="text">
+                        <div class="title">API接口</div>
+                        <div class="desc">REST API端点</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h4>💡 快速启动步骤:</h4>
+            <p>
+                1. 打开命令行(CMD或PowerShell)<br>
+                2. 进入项目目录: <code>cd "c:\Users\41065\Desktop\智慧教育\一生一卷系统"</code><br>
+                3. 激活虚拟环境(如有): <code>venv\Scripts\activate</code><br>
+                4. 启动服务: <code>python run.py</code><br>
+                5. 访问系统: <code>http://localhost:5000</code>
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 一生一卷系统 - 深圳市高级中学紫色城堡 🏰</p>
+            <p style="margin-top: 5px;">响应教育数字化战略，探索AI技术与高中英语测评的深度融合</p>
+        </div>
+    </div>
+    
+    <script>
+        function startServer() {
+            alert('请按照以下步骤启动Flask服务:\n\n' +
+                  '1. 打开命令行窗口\n' +
+                  '2. 运行: cd "c:\\Users\\41065\\Desktop\\智慧教育\\一生一卷系统"\n' +
+                  '3. 运行: python run.py\n' +
+                  '4. 看到提示后访问: http://localhost:5000');
+        }
+        
+        function openTerminal() {
+            alert('打开命令行方法:\n\n' +
+                  '方法1: 按Win+R，输入cmd，回车\n' +
+                  '方法2: 在开始菜单搜索"PowerShell"\n' +
+                  '方法3: 在项目文件夹按住Shift+右键，选择"在此处打开PowerShell"');
+        }
+        
+        function showHelp() {
+            alert('一生一卷系统使用指南:\n\n' +
+                  '📚 题库管理: 导入Word文档题库\n' +
+                  '👤 学生画像: 查看学生知识掌握度\n' +
+                  '📝 试卷生成: 为学生生成个性化试卷\n' +
+                  '📊 分析评估: 查看学情分析报告\n\n' +
+                  '详细文档请查看: 一生一卷系统建设需求文档.md');
+        }
+        
+        function showDeployment() {
+            alert('部署到公网方法:\n\n' +
+                  '方案1: PythonAnywhere (免费)\n' +
+                  '  查看文档: 部署指南-PythonAnywhere.md\n\n' +
+                  '方案2: 腾讯云CloudBase\n' +
+                  '  查看文档: 部署指南-腾讯云.md\n\n' +
+                  '方案3: 本地内网穿透\n' +
+                  '  使用ngrok工具快速部署');
+        }
+        
+        // 检测服务是否运行（使用JSONP方式避免跨域）
+        function checkServer() {
+            var img = new Image();
+            img.onload = function() {
+                document.getElementById('serverStatus').style.display = 'none';
+                document.getElementById('serverInfo').style.display = 'block';
+            };
+            img.onerror = function() {
+                // 服务未启动
+            };
+            img.src = 'http://localhost:5000/favicon.ico?' + new Date().getTime();
+        }
+        
+        // 页面加载时不自动检测，避免跨域错误
+        // window.addEventListener('load', checkServer);
+    </script>
+</body>
+</html>

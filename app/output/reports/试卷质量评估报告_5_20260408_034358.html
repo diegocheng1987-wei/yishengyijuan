@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>试卷质量评估报告</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Microsoft YaHei', 'SimHei', sans-serif; 
+            line-height: 1.8; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .header .subtitle { opacity: 0.9; font-size: 14px; }
+        .overall-score {
+            background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .overall-score .score {
+            font-size: 72px;
+            font-weight: bold;
+        }
+        .overall-score .label {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        .dimensions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 30px;
+        }
+        .dimension-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 4px solid #1890ff;
+        }
+        .dimension-card.excellent { border-left-color: #52c41a; }
+        .dimension-card.good { border-left-color: #1890ff; }
+        .dimension-card.medium { border-left-color: #faad14; }
+        .dimension-card.need-improve { border-left-color: #ff4d4f; }
+        .dimension-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .dimension-score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1890ff;
+            margin-bottom: 15px;
+        }
+        .dimension-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .indicator-list {
+            list-style: none;
+            padding: 0;
+        }
+        .indicator-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 14px;
+            color: #555;
+        }
+        .indicator-list li:last-child { border-bottom: none; }
+        .progress-bar {
+            height: 8px;
+            background: #e8e8e8;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        .progress-fill.excellent { background: linear-gradient(90deg, #52c41a, #73d13d); }
+        .progress-fill.good { background: linear-gradient(90deg, #1890ff, #40a9ff); }
+        .progress-fill.medium { background: linear-gradient(90deg, #faad14, #ffc53d); }
+        .progress-fill.need-improve { background: linear-gradient(90deg, #ff4d4f, #ff7875); }
+        .recommendations {
+            padding: 30px;
+            background: #fafafa;
+        }
+        .recommendations-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #722ed1;
+        }
+        .recommendation-list {
+            list-style: none;
+        }
+        .recommendation-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #52c41a;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #666;
+            font-size: 12px;
+        }
+        .radar-chart {
+            width: 100%;
+            height: 300px;
+            margin: 20px auto;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 试卷质量评估报告</h1>
+            <div class="subtitle">科学性 · 针对性 · 创新性 · 信效度</div>
+            <div class="subtitle" style="margin-top: 10px;">生成时间：2026年04月08日 03:43</div>
+        </div>
+        
+        <div class="overall-score">
+            <div class="label">综合评分</div>
+            <div class="score">47.26</div>
+            <div class="label">满分100分</div>
+        </div>
+        
+        <div class="dimensions">
+            
+        <div class="dimension-card need-improve">
+            <div class="dimension-title">📚 科学性</div>
+            <div class="dimension-desc">评估试题是否符合高考英语考纲要求</div>
+            <div class="dimension-score">51.87</div>
+            <div class="progress-bar">
+                <div class="progress-fill need-improve" style="width: 51.87%"></div>
+            </div>
+            <ul class="indicator-list">
+                <li>题型分布符合度: 61.4分</li>
+<li>知识点覆盖率: 0.0%</li>
+<li>格式规范性: 82分</li>
+<li>分值合理性: 100分</li>
+            </ul>
+        </div>
+        
+        <div class="dimension-card need-improve">
+            <div class="dimension-title">🎯 针对性</div>
+            <div class="dimension-desc">评估试卷难度是否匹配学生实际水平</div>
+            <div class="dimension-score">38.52</div>
+            <div class="progress-bar">
+                <div class="progress-fill need-improve" style="width: 38.52%"></div>
+            </div>
+            <ul class="indicator-list">
+                <li>难度匹配度: 66.7分</li>
+<li>难度梯度: 0分</li>
+<li>弱项针对性: 0.0分</li>
+<li>挑战性适中: 79.0分</li>
+            </ul>
+        </div>
+        
+        <div class="dimension-card need-improve">
+            <div class="dimension-title">💡 创新性</div>
+            <div class="dimension-desc">评估试题情境真实度和创新程度</div>
+            <div class="dimension-score">13.21</div>
+            <div class="progress-bar">
+                <div class="progress-fill need-improve" style="width: 13.21%"></div>
+            </div>
+            <ul class="indicator-list">
+                <li>真实情境占比: 14.3%</li>
+<li>创新题材占比: 0.0%</li>
+<li>设问创新性: 16.1分</li>
+<li>跨学科融合: 25.0分</li>
+            </ul>
+        </div>
+        
+        <div class="dimension-card excellent">
+            <div class="dimension-title">📊 信效度</div>
+            <div class="dimension-desc">评估测试的稳定性和有效性</div>
+            <div class="dimension-score">87.5</div>
+            <div class="progress-bar">
+                <div class="progress-fill excellent" style="width: 87.5%"></div>
+            </div>
+            <ul class="indicator-list">
+                <li>题目区分度: 60分</li>
+<li>内容效度: 100.0分</li>
+<li>信度系数: 0.9</li>
+<li>结构效度: 100.0分</li>
+            </ul>
+        </div>
+        
+        </div>
+        
+        <div class="recommendations">
+            <div class="recommendations-title">💡 改进建议</div>
+            <ul class="recommendation-list">
+                <li>建议调整listening题型比例，当前35.7%，标准20.0%</li><li>建议调整cloze题型比例，当前7.1%，标准20.0%</li><li>试卷整体难度偏高，建议增加基础题目</li><li>建议增加真实情境题目，贴近实际生活</li><li>建议融入更多新颖题材，如科技发展、社会热点等</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>本报告由"一生一卷系统"自动生成</p>
+            <p>试卷ID: 5 | 题目数量: 56道</p>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script>
+        // 渲染雷达图
+        var chartDom = document.getElementById('radar-chart');
+        if (chartDom) {
+            var myChart = echarts.init(chartDom);
+            var option = {
+                title: { text: '四维评估雷达图' },
+                radar: {
+                    indicator: [
+                        { name: '科学性', max: 100 },
+                        { name: '针对性', max: 100 },
+                        { name: '创新性', max: 100 },
+                        { name: '信效度', max: 100 }
+                    ]
+                },
+                series: [{
+                    type: 'radar',
+                    data: [{
+                        value: [
+                            51.87,
+                            38.52,
+                            13.21,
+                            87.5
+                        ],
+                        name: '评估得分'
+                    }]
+                }]
+            };
+            myChart.setOption(option);
+        }
+    </script>
+</body>
+</html>
